@@ -1,7 +1,7 @@
-<?php 
-use Illuminate\Support\Facades\Route; 
-use App\Http\Controllers\WeatherController; 
-Route::get('/', function () { 
-return view('weather'); 
-}); 
-Route::get('/weather', [WeatherController::class, 'getWeather']);
+<?php
+
+use Illuminate\Support\Facades\Route;
+
+Route::get('/{any}', function () {
+    return file_get_contents(public_path('frontend/index.html'));
+})->where('any', '.*');

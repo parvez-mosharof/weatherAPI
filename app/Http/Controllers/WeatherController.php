@@ -9,11 +9,12 @@ class WeatherController extends Controller
 {
     public function getWeather(Request $request)
     {
-        $city = $request->input('city'); // Get city name from request
+        $city = $request->query('city'); // API uses query, not input()
 
-        // If no city entered, return page without data
         if (!$city) {
-            return view('weather');
+            return response()->json([
+                'error' => 'City is required'
+            ], 400);
         }
 
         $apiKey = 'df6a1d7a4cc363986ce15f05a4c444e7';
@@ -32,16 +33,17 @@ class WeatherController extends Controller
 
             $weatherData = json_decode($response->getBody(), true);
 
-            // ❗ Check if API returned an error
-            if (isset($weatherData['cod']) && $weatherData['cod'] != 200) {
-                return view('weather', ['error' => 'City not found!']);
-            }
-
-            return view('weather', ['weatherData' => $weatherData]);
+            return response()->json([
+                'city' => $weatherData['name'],
+                'temperature' => $weatherData['main']['temp'],
+                'condition' => $weatherData['weather'][0]['main'],
+                'humidity' => $weatherData['main']['humidity'],
+            ]);
 
         } catch (\Exception $e) {
-            // ❗ Catch all errors (invalid city, network failure, etc.)
-            return view('weather', ['error' => 'City not found or API error.']);
+            return response()->json([
+                'error' => 'City not found or API error'
+            ], 404);
         }
     }
 }
