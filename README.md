@@ -1,86 +1,37 @@
-MyWeatherApp A simple and clean Laravel-based weather application that fetches real-time weather information using the **OpenWeather API**.
+A full-stack weather application built with Laravel (backend API) and React (frontend UI). The React frontend has been integrated into the Laravel project, replacing Blade templates, and is served via public/frontend.
+
+Tech Stack: Laravel 10, PHP 8+, React (Create React App), OpenWeather API, Axios/Fetch API, CORS enabled, Composer & NPM.
+
+What’s Added / Changed: Created React app (react-weather) and connected it to Laravel Weather API; built reusable components (e.g., WeatherCard.jsx); added search functionality; copied React build into public/frontend; updated Laravel routes (web.php) to serve React at /; cleared old Blade templates; fixed CORS; committed production-ready React build; removed nested Git repository from React source; .gitignore updated to ignore node_modules and unnecessary build folders.
 
 
+How to Run Locally:
 
-Features
-- Search weather by city name  
-- Displays temperature, weather description, and basic info  
-- Error handling for invalid city names  
-- Clean and minimal UI  
-- Built with Laravel + Guzzle HTTP Client  
+Clone the repository:
 
-Technologies Used
-- **Laravel 10/11+**
-- **PHP 8+**
-- **Guzzle HTTP Client**
-- **OpenWeather API**
-- **Blade Templates**
+git clone https://github.com/YOUR_USERNAME/weatherAPI.git
+cd weatherAPI
 
- Installation
 
-Clone the repository
-```bash
-git clone https://github.com/yourusername/myweatherapp.git
-cd myweatherapp
-```
-Install dependencies
-```bash
+Install Laravel dependencies:
+
 composer install
-```
-
-Copy environment file
-```bash
 cp .env.example .env
-```
-
-Generate app key
-```bash
 php artisan key:generate
-```
 
-Add OpenWeather API key in `.env`
-```
+
+Add your OpenWeather API key in .env:
+
 OPENWEATHER_API_KEY=your_api_key_here
-```
 
-Running the Application
-```bash
+
+Run Laravel server:
+
 php artisan serve
-```
 
-Open your browser:
-```
-http://127.0.0.1:8000/
-```
 
-Search weather by city:
-```
-http://127.0.0.1:8000/weather?city=Dhaka
-```
+Open http://127.0.0.1:8000 in browser — React frontend will appear and fetch data from the Laravel API.
 
-Error Handling
-If a user enters an invalid city name, the app will display a friendly message:
+Features: Search weather by city; display temperature, humidity, wind speed; responsive React frontend; Laravel REST API backend; production-ready React build included.
 
-```
-City not found. Please enter a valid city name.
-```
-
----
-
-Project Structure
-```
-app/
- └── Http/
-      └── Controllers/
-           └── WeatherController.php
-
-resources/
- └── views/
-      └── weather.blade.php
-```
-
-Contributing
-Feel free to fork this repository and submit pull requests.
-
-License
-This project is open-source and available under the MIT License.
+Author: Parvez Mosharof — Full-stack developer (Laravel + React), GitHub: https://github.com/parvez-mosharof
