@@ -1,11 +1,18 @@
 <?php
 
 return [
-    'paths' => ['api/*'],
+
+    'paths' => [
+        'api/*',
+        'sanctum/csrf-cookie',
+    ],
 
     'allowed_methods' => ['*'],
 
-    'allowed_origins' => ['http://localhost:3000'],
+    'allowed_origins' => [
+        'http://127.0.0.1:8000',
+        'http://localhost:8000',
+    ],
 
     'allowed_headers' => ['*'],
 
@@ -13,5 +20,7 @@ return [
 
     'max_age' => 0,
 
-    'supports_credentials' => false,
+    // REQUIRED FOR SANCTUM (SESSION AUTH)
+    'supports_credentials' => true,
+
 ];
