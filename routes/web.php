@@ -5,26 +5,25 @@ use App\Http\Controllers\WeatherController;
 
 /*
 |--------------------------------------------------------------------------
-| Web Routes
-|--------------------------------------------------------------------------
-| Laravel routes FIRST
+| Public Home (React)
 |--------------------------------------------------------------------------
 */
+Route::get('/', function () {
+    return view('app'); // React home page
+});
 
-// Jetstream dashboard (Blade)
-
-
-// Optional Blade weather route (if still used)
+/*
+|--------------------------------------------------------------------------
+| Optional Blade / Controller routes
+|--------------------------------------------------------------------------
+*/
 Route::get('/weather', [WeatherController::class, 'getWeather']);
 
 /*
 |--------------------------------------------------------------------------
-| React SPA Route (MUST BE LAST)
-|--------------------------------------------------------------------------
-| This serves React via Blade so CSRF works
+| Protected React SPA routes
 |--------------------------------------------------------------------------
 */
-
-Route::get('/{any}', function () {
-    return view('app'); // resources/views/app.blade.php
-})->where('any', '^(?!api|login|register|logout|dashboard).*$');
+Route::middleware(['auth'])->get('/{any}', function () {
+    return view('app');
+})->where('any', '^(dashboard|profile).*$');

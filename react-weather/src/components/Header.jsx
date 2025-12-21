@@ -1,9 +1,9 @@
 import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 
 function Header() {
   const [user, setUser] = useState(null);
 
-  // Check login state
   useEffect(() => {
     fetch("http://127.0.0.1:8000/api/user", {
       credentials: "include",
@@ -23,35 +23,25 @@ function Header() {
         alignItems: "center",
       }}
     >
-      {/* Logo */}
-      <h1
-        style={{
-          color: "#10b981",
-          fontSize: "24px",
-          fontWeight: "700",
-          margin: 0,
-        }}
-      >
+      <h1 style={{ color: "#10b981", fontSize: "24px", fontWeight: "700" }}>
         SEEEarth
       </h1>
 
-      {/* Auth Section */}
       <div style={{ display: "flex", gap: "16px", alignItems: "center" }}>
         {user ? (
           <>
-            <span style={{ color: "#fff" }}>
-              {user.name}
-            </span>
+            <span style={{ color: "#fff" }}>{user.name}</span>
 
-            {/* Profile (Laravel Blade) */}
-            <a
-              href="/dashboard"
-              style={{ color: "#fff", textDecoration: "none" }}
-            >
+            {/* React SPA pages */}
+            <Link to="/dashboard" style={{ color: "#fff" }}>
+              Dashboard
+            </Link>
+
+            <Link to="/profile" style={{ color: "#fff" }}>
               Profile
-            </a>
+            </Link>
 
-            {/* REAL Laravel Logout */}
+            {/* Laravel logout */}
             <form method="POST" action="/logout">
               <input
                 type="hidden"
@@ -77,16 +67,11 @@ function Header() {
           </>
         ) : (
           <>
-            <a
-              href="/login"
-              style={{ color: "#fff", textDecoration: "none" }}
-            >
+            {/* Laravel pages MUST be <a> */}
+            <a href="/login" style={{ color: "#fff" }}>
               Login
             </a>
-            <a
-              href="/register"
-              style={{ color: "#fff", textDecoration: "none" }}
-            >
+            <a href="/register" style={{ color: "#fff" }}>
               Register
             </a>
           </>
